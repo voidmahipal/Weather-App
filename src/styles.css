@@ -1,0 +1,62 @@
+*,*::before,*::after{
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+body{
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    background-color: rgb(33, 110, 110);
+    color: white;
+}
+button{
+    border: 0;
+    padding: 0;
+}
+svg{
+    height: 30px;
+    width: 30px;
+}
+header{
+    border: 1px solid black;
+    padding: 20px;
+    height: 20vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+}
+header form{
+    display: flex;
+    justify-content: center;
+}
+header input{
+    padding: 10px;
+    height: 40px;
+    width: 400px;
+    border-radius: 12px;
+    border: 1px solid black;
+}
+header button{
+    background-color: inherit;
+    padding: 0;
+}
+header button:hover{
+    cursor: pointer;
+}
+main{
+    height: 80vh;
+    padding: 0 300px 0 300px;
+    display: flex;
+    justify-content: center;
+}
+.display{
+    border: 1px solid black;
+    flex:1;
+    padding: 20px;
+}
+.main-info h1{
+    font-size: 100px;
+}
