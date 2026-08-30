@@ -24,9 +24,9 @@ header{
     padding: 20px;
     height: 20vh;
     display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    align-items: center;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 12px;
 }
 header form{
     display: flex;
@@ -39,12 +39,23 @@ header input{
     border-radius: 12px;
     border: 1px solid black;
 }
-header button{
+header form button{
     background-color: inherit;
     padding: 0;
 }
 header button:hover{
     cursor: pointer;
+}
+.switchbtn{
+    height: 35px
+}
+.switchbtn button{
+    padding: 2px;
+    background-color: black;
+    color: white;
+    width: 60px;
+    height: 30px;
+    border-radius: 12px;
 }
 main{
     height: 80vh;
@@ -57,6 +68,19 @@ main{
     flex:1;
     padding: 20px;
 }
+.main{
+    display: flex;
+}
 .main-info h1{
     font-size: 100px;
+}
+.icon{
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+.icon img{
+    width: 180px;
+    height: 150px;
 }

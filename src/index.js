@@ -2,7 +2,7 @@ import "./styles.css";
 
 const form = document.querySelector("form");
 const input = document.querySelector("input");
-const switchBtn = document.querySelector("header>button");
+const switchBtn = document.querySelector(".switchbtn button");
 const display = document.querySelector(".display");
 const main = document.querySelector(".main");
 const maininfo = document.querySelector(".main-info");
@@ -61,6 +61,21 @@ function getWeather(location) {
     })
 }
 
+async function loadImage(imgName) {
+    try{
+        const imgModule = await import(`.././assets/${imgName}.svg`);
+    
+        const img = document.createElement("img");
+        img.src = imgModule.default;
+    
+        icon.replaceChildren();
+        icon.appendChild(img);
+    }
+    catch{
+        icon.innerHTML="Failed to load weather-icon!!";
+        return;
+    }
+}
 function displayWeatherInfo(weather) {
 
     maininfo.replaceChildren();
@@ -76,6 +91,9 @@ function displayWeatherInfo(weather) {
     maininfo.appendChild(location);
     maininfo.appendChild(temp);
     maininfo.appendChild(conditions);
+
+    loadImage(weather.icon);
+
 }
 form.addEventListener("submit",(e)=>{
     e.preventDefault();
@@ -97,7 +115,7 @@ form.addEventListener("submit",(e)=>{
 switchBtn.addEventListener("click",()=>{
     if(weatherDataInCelsius===undefined) return;
     unit=(unit=="F") ? "C" : "F";
-    switchBtn.textContent = (unit=="F") ? "Convert to Celsius" : "Convert to Farenheit";
+    switchBtn.textContent = (unit=="F") ? "Celsius" : "Farenheit";
     if(unit=="F") {
         displayWeatherInfo(weatherDataInFahrenheit);
     }
