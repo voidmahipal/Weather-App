@@ -20,7 +20,6 @@ svg{
     width: 30px;
 }
 header{
-    border: 1px solid black;
     padding: 20px;
     height: 20vh;
     display: flex;
@@ -59,17 +58,23 @@ header button:hover{
 }
 main{
     height: 80vh;
-    padding: 0 300px 0 300px;
+    padding: 0 300px 100px 300px;
     display: flex;
     justify-content: center;
 }
 .display{
     border: 1px solid black;
+    border-radius: 12px;
     flex:1;
     padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
 }
 .main{
     display: flex;
+    padding-bottom: 30px;
+    border-bottom: 1px solid black;
 }
 .main-info h1{
     font-size: 100px;
@@ -83,4 +88,20 @@ main{
 .icon img{
     width: 180px;
     height: 150px;
+}
+.extra{
+    flex: 1;
+    display: flex;
+}
+.extra div{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    border-right: 1px solid black;
+}
+.extra div h4{
+    font-size: 20px;
 }
