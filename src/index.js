@@ -1,5 +1,8 @@
 import "./styles.css";
 
+const body = document.querySelector("body");
+const dialog = document.querySelector("dialog");
+const header = document.querySelector("header");
 const form = document.querySelector("form");
 const input = document.querySelector("input");
 const switchBtn = document.querySelector(".switchbtn button");
@@ -60,7 +63,12 @@ function getWeather(location) {
         return undefined;
     })
 }
-
+function addSpinner() {
+    dialog.showModal();
+}
+function removeSpinner() {
+    dialog.close();
+}
 function loadMainInfo(weather) {
 
     maininfo.replaceChildren();
@@ -138,7 +146,9 @@ function displayWeatherInfo(weather) {
 }
 form.addEventListener("submit",(e)=>{
     e.preventDefault();
+    addSpinner();
     getWeather(input.value).then((weatherData)=>{
+        removeSpinner();
         if(weatherData===undefined) {
             return;
         }

@@ -4,6 +4,13 @@
     margin: 0;
 }
 body{
+    font-family: Inter, system-ui, sans-serif;
+    background:
+        linear-gradient(
+            160deg,
+            #0f4c75,
+            #3282b8
+        );
     margin: 0;
     padding: 0;
     display: flex;
@@ -103,5 +110,47 @@ main{
     border-right: 1px solid black;
 }
 .extra div h4{
-    font-size: 20px;
+    font-size: 19px;
+}
+.spinner{
+    width: 40px;
+    height: 40px;
+    animation-duration: 1s;
+    animation-name: loading;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+    animation-direction: normal;
+}
+@keyframes loading {
+    from{
+        transform: rotate(0);
+    }
+    to{
+        transform: rotate(1turn);
+    }
+}
+dialog{
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    height: 50px;
+    width: 50px;
+    background: transparent;
+}
+dialog div{
+    height: 50px;
+    width: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+dialog svg{
+    display: block;
+    width: 40px;
+    height: 40px;
+    fill: white;
 }
