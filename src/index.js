@@ -139,10 +139,23 @@ function loadExtraInfo(weather) {
     extra.appendChild(humidity);
     extra.appendChild(conditions);
 }
+function getClassName(c) {
+    if (!c) return "partially-cloudy";
+    c = c.toLowerCase();
+    if (c.includes("snow")) return "snow";
+    if (c.includes("rain") || c.includes("showers")) return "rain";
+    if (c.includes("wind")) return "wind";
+    if (c.includes("overcast"))  return "overcast";
+    if (c.includes("partially cloudy")) return "partially-cloudy";
+    if (c.includes("clear"))  return "clear";
+    if (c.includes("cloudy")) return "cloudy";
+    return "partially-cloudy";
+}
 function displayWeatherInfo(weather) {
     loadMainInfo(weather);
     loadImage(weather.icon);
     loadExtraInfo(weather);
+    body.className=getClassName(weather.conditions);
 }
 form.addEventListener("submit",(e)=>{
     e.preventDefault();
